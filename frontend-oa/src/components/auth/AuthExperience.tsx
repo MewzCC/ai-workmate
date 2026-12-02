@@ -22,7 +22,7 @@ export default function AuthExperience({ mode, onModeChange, login, register, lo
   const [entryMode] = useState(mode);
   const isRegister = mode === 'register';
   return <div className={`auth-review auth-production mode-${mode} entry-${entryMode}`}>
-    <header className="review-header"><div className="wordmark"><span className="wordmark-monogram">{t('mark')}</span><strong>{t('brand')}</strong><span className="wordmark-divider" /><small>{t('workspace')}</small></div><div className="review-header-actions"><LanguageSwitcher /></div></header>
+    <header className="review-header"><div className="wordmark"><span className="wordmark-monogram"><OaIcon name="brand" size={32} /></span><strong>{t('brand')}</strong><span className="wordmark-divider" /><small>{t('workspace')}</small></div><div className="review-header-actions"><LanguageSwitcher /></div></header>
     <main className="auth-stage">
       <div className="fullscreen-art" aria-hidden="true"><img src={illustration} alt="" /><div className="art-light" /></div>
       <div className="forms-layer"><div className="glass-card-shell"><div className="card-glass-mask" aria-hidden="true" /><div className="flip-card">

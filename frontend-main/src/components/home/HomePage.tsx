@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import ThemeToggle from '@/components/ThemeToggle';
+import BrandMark from '@/components/BrandMark';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import './home-cta.css';
 
@@ -168,7 +169,7 @@ export default function HomePage() {
 
       <header className="wm-nav">
         <button type="button" className="wm-brand" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-          <span className="wm-mark"><Sparkles className="h-5 w-5" /></span>
+          <span className="wm-mark"><BrandMark size={28} /></span>
           <strong>{t('brand.name')}</strong>
         </button>
         <nav className="wm-links">

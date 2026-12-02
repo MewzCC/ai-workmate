@@ -1,0 +1,152 @@
+[
+  {
+    "file": "border-beam/BorderBeam.vue",
+    "url": "https://v1.inspira-ui.com/r/border-beam.json",
+    "sha256": "5a5381eb5b1d53f2bf96e936ad262717565987bbc00cc5ae4d37b179291e5007"
+  },
+  {
+    "file": "border-beam/index.ts",
+    "url": "https://v1.inspira-ui.com/r/border-beam.json",
+    "sha256": "7afbba053bdb537167ae693ed3c2879ead2d88fbac4a6a21ebde9dd195d44090"
+  },
+  {
+    "file": "card-spotlight/CardSpotlight.vue",
+    "url": "https://v1.inspira-ui.com/r/card-spotlight.json",
+    "sha256": "cd0439d8f80fd05a5cda5a644ef510d49c740185e4bf188df7338a510878bd82"
+  },
+  {
+    "file": "card-spotlight/index.ts",
+    "url": "https://v1.inspira-ui.com/r/card-spotlight.json",
+    "sha256": "325cac8beed9e074fa619ba8bace2d5e47c07451506e77e219500794b3f42c78"
+  },
+  {
+    "file": "text-highlight/TextHighlight.vue",
+    "url": "https://inspira-ui.com/r/text-highlight.json",
+    "sha256": "a95ce3bda36b3f28941d7fb83a10eddcf0ff3a96ba46186c467ebf7352ecd2a1"
+  },
+  {
+    "file": "text-highlight/index.ts",
+    "url": "https://inspira-ui.com/r/text-highlight.json",
+    "sha256": "792cd77f1841804d4dff90099bdbeae90f15f8c026328d98ec624344b09210e7"
+  },
+  {
+    "file": "typewriter-text/TypewriterText.vue",
+    "url": "https://inspira-ui.com/r/typewriter-text.json",
+    "sha256": "e0a65a1a7d096658a27b72f52313d329c27ab87fd2f27b47b5fb4bebf1e6cef7"
+  },
+  {
+    "file": "typewriter-text/index.ts",
+    "url": "https://inspira-ui.com/r/typewriter-text.json",
+    "sha256": "5cb081dcc2c48c8e2fb6a5fb51388381338043be535f78509265137d1bde6ca7"
+  },
+  {
+    "file": "world-map/WorldMap.vue",
+    "url": "https://inspira-ui.com/r/world-map.json",
+    "sha256": "d49746a79b7c1d00f9018fdebb55adeb3dba1b421926026edd4d8575300ded16"
+  },
+  {
+    "file": "world-map/index.ts",
+    "url": "https://inspira-ui.com/r/world-map.json",
+    "sha256": "fd52cef5c9467dcf126ac74ee52119872d0dc3d84bc8ff0d1a8454b310bcd061"
+  },
+  {
+    "file": "light-speed/LightSpeed.vue",
+    "url": "https://inspira-ui.com/r/light-speed.json",
+    "sha256": "fb4355418e6cf161fc9dad89780700264166bce045cc9b95a938f94f0ddc8705"
+  },
+  {
+    "file": "light-speed/LightSpeedApp.ts",
+    "url": "https://inspira-ui.com/r/light-speed.json",
+    "sha256": "d3d854a341330b1d67b5771c85b2ab747d274ee3674dfe2e21c578a4d1ff28ff"
+  },
+  {
+    "file": "light-speed/index.ts",
+    "url": "https://inspira-ui.com/r/light-speed.json",
+    "sha256": "f1c0fcf5cc70aec88a70d83efd2c20107524c0eb73ef2d02a24e6df6716a319f"
+  },
+  {
+    "file": "light-speed/presets.ts",
+    "url": "https://inspira-ui.com/r/light-speed.json",
+    "sha256": "60e5d601c23773c2eb89f8bd20c00474c69914ef67358955e810b0b9542a1054"
+  },
+  {
+    "file": "light-speed/shaders.ts",
+    "url": "https://inspira-ui.com/r/light-speed.json",
+    "sha256": "890dffa0d7faf3fef80d44e50b16a4409da448edb514152ed920b85bc3543acb"
+  },
+  {
+    "file": "liquid-glass/LiquidGlass.vue",
+    "url": "https://inspira-ui.com/r/liquid-glass.json",
+    "sha256": "22e7a89bed225c23907cb0b02b220cc6038b63ff894ec6df2f3bff943b3383d9"
+  },
+  {
+    "file": "liquid-glass/index.ts",
+    "url": "https://inspira-ui.com/r/liquid-glass.json",
+    "sha256": "a5e8177a10c0c0b5b411939cc3f72c2cfaa22585797955683769cdbe4e3bd8fb"
+  },
+  {
+    "file": "infinite-grid/DisposalManager.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "15ae400da3f71cf1c007f65f78ecb5a8adff6e72057ed7171b79141be1a4ccd7"
+  },
+  {
+    "file": "infinite-grid/EventHandler.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "4cef9be1afc362559a4d3d972750761b61012481c521177eb7527ad94c3dec71"
+  },
+  {
+    "file": "infinite-grid/GridManager.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "56f49bb96a7eb4cca7ee637b18ba2d30222cc51cbacdfee6a18c9179d5d5ccb7"
+  },
+  {
+    "file": "infinite-grid/InfiniteGrid.vue",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "85e5ac76bcd8ed01d43ff1e76f0d7936d80f26f815d37671506d1d02b8a1deb9"
+  },
+  {
+    "file": "infinite-grid/InfiniteGridClass.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "b4ff8aa1bfe3563e81bf53ef51c7f59161b0a5162a28ea0c72849c399c286106"
+  },
+  {
+    "file": "infinite-grid/PostProcessShader.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "9b926c17bd18baf116c4cda30cd67c4ee8ce5a91640447c85f69f57a3f7a755e"
+  },
+  {
+    "file": "infinite-grid/createTexture.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "c4c2de0e2de5b91f31cee2aa22fcc3ea3a2d85917108c369aa9cb271c9cfff0d"
+  },
+  {
+    "file": "infinite-grid/shaders.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "63012ee38be62abf648e2e0b218fd93ca8310a1b1f07b684d97482468089a7bd"
+  },
+  {
+    "file": "infinite-grid/types.ts",
+    "url": "https://inspira-ui.com/r/infinite-grid.json",
+    "sha256": "ffa3174727b051c8de678986f8ef8763e9dec729a48364bd7d0d8bb3e1fcd170"
+  },
+  {
+    "file": "design-testimonials/DesignTestimonials.vue",
+    "url": "https://inspira-ui.com/r/design-testimonials.json",
+    "sha256": "c89460f96a86e330a1c701386dbc1ee76004768dbd4e8aebc1180b72dcb43ea0"
+  },
+  {
+    "file": "smooth-cursor/DefaultCursor.vue",
+    "url": "https://inspira-ui.com/r/smooth-cursor.json",
+    "sha256": "4e5d3e0a43d4d93be2e72fd5d7e96c4cdd6489c85c58bad93362a43c0bf5dbc6"
+  },
+  {
+    "file": "smooth-cursor/SmoothCursor.vue",
+    "url": "https://inspira-ui.com/r/smooth-cursor.json",
+    "sha256": "ef758583cc0b9eb838319cddf20981c0b422c137d1e70bd8559dbe4eb82e42c2"
+  },
+  {
+    "file": "smooth-cursor/index.ts",
+    "url": "https://inspira-ui.com/r/smooth-cursor.json",
+    "sha256": "1c52f38826c807847d42d6358aaa7ddf30faf439d605b69fecc3f004619911f2"
+  }
+]

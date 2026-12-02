@@ -1,0 +1,39 @@
+.nm-mode-transition { position: fixed; inset: 0; z-index: 10000; isolation: isolate; overflow: hidden; background: #08080e; color: #f1ebff; font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; animation: nm-mode-mask 1400ms ease both; }
+.nm-transition-light-speed { position: absolute; inset: 0; opacity: .75; }
+.nm-transition-shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 37%, #08080e30, #08080ed9 70%), linear-gradient(#08080e70, transparent 70%); }
+.nm-transition-copy { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 30px; }
+.nm-transition-mark { width: 72px; height: 72px; display: grid; place-items: center; border-radius: 22px; border: 1px solid #dbc4ff70; background: linear-gradient(130deg, #c6a1ff28, #9ae6d50d); color: #dac3ff; box-shadow: 0 0 60px #ac83ed28, inset 0 1px 0 #ffffff38; }
+.nm-transition-copy strong { margin-top: 23px; font-size: 15px; font-weight: 550; letter-spacing: -.4px; }
+.nm-transition-copy p { font-size: clamp(23px, 3vw, 37px); font-weight: 450; letter-spacing: -.04em; line-height: 1.5; margin: 20px 0 13px; }
+.nm-transition-copy small { color: #b3a5c7; font-size: 11px; }
+.nm-transition-progress { display: block; width: 100px; height: 2px; background: #c9a8ff19; margin-top: 35px; overflow: hidden; border-radius: 3px; }
+.nm-transition-progress i { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, #bca2ff, #9ae6d5); transform-origin: left; animation: nm-mode-progress 1100ms ease both; }
+.nm-transition-skip { position: absolute; right: 28px; top: 28px; width: 38px; height: 38px; border: 1px solid #c7b5e23b; border-radius: 50%; background: #08080e40; color: #b6a7c8; display: grid; place-items: center; cursor: pointer; }
+.nm-transition-skip:focus-visible { outline: 2px solid #bca2ff; outline-offset: 4px; }
+.nm-mode-transition.to-day { background: #e9ff52; color: #1427e8; animation-name: nm-day-mask; }
+.nm-transition-daybreak { position: absolute; inset: 0; overflow: hidden; }
+.nm-daybreak-rays { position: absolute; inset: -50%; background: repeating-conic-gradient(from 0deg at 50% 75%, transparent 0deg 17deg, #1427e807 17deg 18deg); animation: nm-day-rays 1400ms ease-out both; }
+.nm-daybreak-orbit { position: absolute; width: min(86vw, 950px); aspect-ratio: 1; left: 50%; top: 76%; border: 1px solid #1427e82e; border-radius: 50%; box-shadow: 0 0 0 35px #1427e808, 0 0 0 70px #1427e805; animation: nm-day-orbit 1400ms cubic-bezier(.16,1,.3,1) both; }
+.nm-daybreak-sun { position: absolute; width: clamp(500px, 78vw, 1100px); aspect-ratio: 1; left: 50%; top: 76%; border-radius: 50%; background: #1427e8; animation: nm-day-sun 1400ms cubic-bezier(.16,1,.3,1) both; }
+.nm-daybreak-horizon { position: absolute; top: 76%; left: 0; right: 0; height: 1px; background: #1427e859; transform-origin: center; animation: nm-day-horizon 1400ms cubic-bezier(.16,1,.3,1) both; }
+.nm-daybreak-grid { position: absolute; inset: 76% -30% -30%; background-image: linear-gradient(#e9ff5233 1px, transparent 1px), linear-gradient(90deg, #e9ff5233 1px, transparent 1px); background-size: 64px 48px; transform: perspective(300px) rotateX(55deg); transform-origin: top; opacity: .5; }
+.to-day .nm-transition-copy { padding-bottom: 10vh; animation: nm-day-copy 1400ms ease both; }
+.to-day .nm-transition-mark { width: 82px; height: 82px; color: #1427e8; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.to-day .nm-transition-mark svg { width: 76px; height: 76px; }
+.to-day .nm-transition-copy strong { margin-top: 3px; font-weight: 750; }
+.to-day .nm-transition-copy p { font-weight: 650; }
+.to-day .nm-transition-copy small { color: #1427e8b3; }
+.to-day .nm-transition-progress { background: #1427e81c; }
+.to-day .nm-transition-progress i { background: #1427e8; }
+.to-day .nm-transition-skip { border-color: #1427e84d; background: #e9ff5280; color: #1427e8; }
+.to-day .nm-transition-skip:focus-visible { outline-color: #1427e8; }
+@keyframes nm-day-mask { 0% { opacity: 0; } 12%, 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nm-day-sun { 0% { transform: translate(-50%, 45%) scale(.85); } 75%, 100% { transform: translate(-50%, 0) scale(1); } }
+@keyframes nm-day-orbit { from { transform: translate(-50%, 10%) scale(.65); opacity: 0; } to { transform: translate(-50%, -15%) scale(1.2); opacity: 1; } }
+@keyframes nm-day-horizon { 0% { transform: scaleX(0); } 55%, 100% { transform: scaleX(1); } }
+@keyframes nm-day-rays { from { transform: rotate(-12deg); opacity: 0; } to { transform: rotate(0); opacity: 1; } }
+@keyframes nm-day-copy { 0% { opacity: 0; transform: translateY(15px); } 22%, 85% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-8px); } }
+@keyframes nm-mode-mask { 0% { opacity: 0; } 12%, 70% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nm-mode-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@media (max-width: 720px) { .nm-transition-copy { padding-inline: 25px; }.nm-transition-mark { width: 60px; height: 60px; border-radius: 18px; }.nm-transition-skip { right: 20px; top: 20px; } }
+@media (prefers-reduced-motion: reduce) { .nm-mode-transition { display: none; } }

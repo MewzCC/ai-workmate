@@ -1,11 +1,14 @@
-import { lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent } from 'react';
-import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronUp, FileText, Grip, MessageSquare, Pause, Play, Plus, RotateCcw, ShieldCheck, Sparkles, Users } from 'lucide-react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent, type KeyboardEvent } from 'react';
+import { createPortal } from 'react-dom';
+import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronUp, FileText, Grip, MessageSquare, Pause, Play, Plus, RotateCcw, ShieldCheck, Users } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import ThemeToggle from '@/components/ThemeToggle';
-import KineticPointer from './KineticPointer';
+import BrandMark from '@/components/BrandMark';
+import InspiraSmoothCursor from '@/components/inspira/InspiraSmoothCursor';
 import IdeaGravity from './IdeaGravity';
 import NoirMarketing from './NoirMarketing';
+import ModeTransition from './ModeTransition';
 import useKineticStage from './useKineticStage';
 import './bold-marketing.css';
 
@@ -57,6 +60,7 @@ export default function BoldMarketing() {
     catch { return 'kinetic'; }
   });
   const [paused,setPaused] = useState(false);
+  const [transition, setTransition] = useState<Direction | null>(null);
   const [scene,setScene] = useState(0);
   const [shuffle,setShuffle] = useState(0);
   const root = useRef<HTMLDivElement>(null);
@@ -116,18 +120,48 @@ export default function BoldMarketing() {
     paint();
     return ()=>{cancelAnimationFrame(frame);reveal.disconnect();window.removeEventListener('scroll',scroll);window.removeEventListener('resize',scroll);motion.removeEventListener('change',scroll);};
   },[direction]);
-  const choose = (next: Direction) => {
+  const commitDirection = useCallback((next: Direction) => {
     setDirection(next);
     const url=new URL(window.location.href);
     if(next==='liquid')url.searchParams.set('design',next);else url.searchParams.delete('design');
     url.hash='';
     window.history.replaceState(null,'',url);window.scrollTo({top:0,behavior:'auto'});
+  }, []);
+  useEffect(() => {
+    if (!transition) return;
+    const page = document.getElementById('root');
+    const oldInert = page?.inert ?? false;
+    const oldOverflow = document.body.style.overflow;
+    if (page) page.inert = true;
+    document.body.style.overflow = 'hidden';
+    const finish = () => { commitDirection(transition); setTransition(null); };
+    const covered = window.setTimeout(() => commitDirection(transition), 420);
+    const complete = window.setTimeout(finish, 1400);
+    const escape = (event: globalThis.KeyboardEvent) => { if (event.key === 'Escape') finish(); };
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const reduce = () => { if (preference.matches) finish(); };
+    window.addEventListener('keydown', escape);
+    preference.addEventListener('change', reduce);
+    return () => {
+      window.clearTimeout(covered); window.clearTimeout(complete);
+      window.removeEventListener('keydown', escape);
+      preference.removeEventListener('change', reduce);
+      if (page) page.inert = oldInert;
+      document.body.style.overflow = oldOverflow;
+      document.querySelector<HTMLButtonElement>('.nm-header [role="switch"], .bm-nav [role="switch"]')?.focus({ preventScroll: true });
+    };
+  }, [transition, commitDirection]);
+  const choose = (next: Direction) => {
+    if (next === direction || transition) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) commitDirection(next);
+    else setTransition(next);
   };
+  const transitionOverlay = transition && createPortal(<ModeTransition night={transition === 'noir'} onSkip={() => { commitDirection(transition); setTransition(null); }} />, document.body);
   const enter = () => {window.location.href=import.meta.env.VITE_OA_URL||`http://${window.location.hostname}:3001/oa/`;};
-  if (direction === 'noir') return <NoirMarketing onSwitch={()=>choose('kinetic')}/>;
+  if (direction === 'noir') return <><NoirMarketing onSwitch={()=>choose('kinetic')}/>{transitionOverlay}</>;
   const cta = (className='') => <button type="button" onClick={enter} className={`bm-cta ${className}`}><span>{t('marketing.enter')}</span><ArrowUpRight/></button>;
-  return <div ref={root} className={`bm-site bm-${direction}`} key={direction}>
-    <header className="bm-nav"><a href="#" className="bm-brand" aria-label={t('marketing.brand')}><span className="bm-brand-symbol" aria-hidden="true">w.</span><strong>{t('marketing.brand')}</strong></a><nav>{['perspective','experience','trust'].map((id,i)=><a href={`#${id}`} key={id}>{nav[i]}</a>)}{direction === 'kinetic' && <a href="#gravity">{t('marketing.kinetic.labNav')}</a>}</nav><div className="bm-nav-right"><ThemeToggle theme="day" onChange={next=>choose(next==='night'?'noir':'kinetic')}/><LanguageSwitcher/>{cta('bm-nav-cta')}</div></header>
+  return <><div ref={root} className={`bm-site bm-${direction}`} key={direction}>
+    <header className="bm-nav"><a href="#" className="bm-brand" aria-label={t('marketing.brand')}><span className="bm-brand-symbol" aria-hidden="true"><BrandMark /></span><strong>{t('marketing.brand')}</strong></a><nav>{['perspective','experience','trust'].map((id,i)=><a href={`#${id}`} key={id}>{nav[i]}</a>)}{direction === 'kinetic' && <a href="#gravity">{t('marketing.kinetic.labNav')}</a>}<a href="/showcase">{t('showcase.nav')}</a></nav><div className="bm-nav-right"><ThemeToggle theme="day" onChange={next=>choose(next==='night'?'noir':'kinetic')}/><LanguageSwitcher/>{cta('bm-nav-cta')}</div></header>
     <main>
       {direction==='liquid' ? <>
         <section className="bm-hero bm-liquid-hero">
@@ -155,11 +189,11 @@ export default function BoldMarketing() {
         <section id="perspective" className="bm-rail"><div className="bm-rail-sticky"><div className="bm-rail-progress" aria-hidden="true"><span/></div><span className="bm-rail-label">{t('marketing.kinetic.railLabel')}<ArrowRight size={18}/></span><div className="bm-rail-track">{railTitles.map((title,i)=>{const Icon=[MessageSquare,FileText,Users][i];return <article className={`bm-rail-panel bm-rail-panel-${i}`} key={title}><div className="bm-rail-number">0{i+1}<span>/ 03</span></div><div className="bm-rail-word" aria-hidden="true">{railWords[i]}</div><div className="bm-rail-panel-detail" aria-hidden="true">IDEAS / IN MOTION <span>✳</span></div><div className="bm-rail-art" aria-hidden="true"><div className="bm-paper-satellites">{[0,1,2,3].map(piece=><i key={piece} style={{'--piece':piece} as CSSProperties}/>)}</div><Icon strokeWidth={1}/><span>{i===0?'?':i===1?'↗':'✳'}</span></div><div className="bm-rail-copy"><h2>{title}</h2><p>{railTexts[i]}</p></div></article>;})}</div></div></section>
       </>}
       {direction === 'kinetic' && <IdeaGravity/>}
-      <section id="experience" className="bm-experience bm-reveal"><div className="bm-experience-heading"><span className="bm-micro">{t('marketing.productLabel')}</span><h2>{t('marketing.productTitle')}</h2><div className="bm-scenarios" role="group" aria-label={t('marketing.taskLabel')}>{scenes.map((label,i)=><button type="button" key={label} onClick={()=>setScene(i)} aria-pressed={scene===i}><span>0{i+1}</span>{label}<ArrowUpRight size={15}/></button>)}</div></div><div className="bm-demo-window"><div className="bm-demo-tape" aria-hidden="true"/><div className="bm-demo-header"><span className="bm-demo-dots"><i/><i/><i/></span><span>{t('marketing.brand')}</span><Plus size={16}/></div><div className="bm-demo-body" key={scene}><div className="bm-demo-prompt"><span className="bm-you-icon"><Users size={16}/></span><p>{prompts[scene]}</p></div><div className="bm-demo-assistant"><Sparkles size={21}/><span>{t('marketing.assistant')}</span><span className="bm-demo-live" aria-hidden="true"/></div><div className="bm-demo-plan"><span className="bm-plan-label">{t('marketing.draft')}<FileText size={16}/></span>{tasks[scene].map((task,i)=><div className="bm-demo-task" key={task}><span>{i===2?<span className="bm-task-dot"/>:<Check size={13}/>}</span><p>{task}</p><small>0{i+1}</small></div>)}<div className="bm-demo-confirm"><ShieldCheck size={14}/>{t('marketing.review')}<ArrowRight size={16}/></div></div></div><span className="bm-demo-cross" aria-hidden="true">+</span></div></section>
+      <section id="experience" className="bm-experience bm-reveal"><div className="bm-experience-heading"><span className="bm-micro">{t('marketing.productLabel')}</span><h2>{t('marketing.productTitle')}</h2><div className="bm-scenarios" role="group" aria-label={t('marketing.taskLabel')}>{scenes.map((label,i)=><button type="button" key={label} onClick={()=>setScene(i)} aria-pressed={scene===i}><span>0{i+1}</span>{label}<ArrowUpRight size={15}/></button>)}</div></div><div className="bm-demo-window"><div className="bm-demo-tape" aria-hidden="true"/><div className="bm-demo-header"><span className="bm-demo-dots"><i/><i/><i/></span><span>{t('marketing.brand')}</span><Plus size={16}/></div><div className="bm-demo-body" key={scene}><div className="bm-demo-prompt"><span className="bm-you-icon"><Users size={16}/></span><p>{prompts[scene]}</p></div><div className="bm-demo-assistant"><BrandMark size={30}/><span>{t('marketing.assistant')}</span><span className="bm-demo-live" aria-hidden="true"/></div><div className="bm-demo-plan"><span className="bm-plan-label">{t('marketing.draft')}<FileText size={16}/></span>{tasks[scene].map((task,i)=><div className="bm-demo-task" key={task}><span>{i===2?<span className="bm-task-dot"/>:<Check size={13}/>}</span><p>{task}</p><small>0{i+1}</small></div>)}<div className="bm-demo-confirm"><ShieldCheck size={14}/>{t('marketing.review')}<ArrowRight size={16}/></div></div></div><span className="bm-demo-cross" aria-hidden="true">+</span></div></section>
       <section id="trust" className="bm-trust bm-reveal"><div className="bm-trust-title"><span className="bm-micro">{t('marketing.trustLabel')}</span><h2>{t('marketing.trustTitle')}</h2><div className="bm-trust-seal" aria-hidden="true"><ShieldCheck strokeWidth={.8}/><span>HUMAN<br/>IN CONTROL</span></div></div><div className="bm-trust-items">{trust.map((item,i)=><article key={item.title}><span>0{i+1}</span><div><h3>{item.title}</h3><p>{item.text}</p></div><ArrowUpRight size={23}/></article>)}</div></section>
       {direction === 'kinetic' && <div className="bm-stamp-strip"><span>✳</span><p>{t('marketing.kinetic.stamp')}</p><span>↗</span></div>}<section className="bm-ending"><div className="bm-ending-top"><span className="bm-micro">{t('marketing.endText')}</span><a href="#">{t('marketing.top')}<ChevronUp size={17}/></a></div><h2>{end.map(line=><span key={line}>{line}</span>)}</h2>{cta('bm-ending-cta')}<div className="bm-ending-word" aria-hidden="true">{direction==='liquid'?'TOGETHER.':'LET’S GO!'}<ArrowUpRight/></div></section>
     </main>
-    {direction === 'kinetic' && <KineticPointer surface={root}/>}
+    <InspiraSmoothCursor surface={root}/>
     <footer className="bm-footer"><span>{t('marketing.footer')}</span><span aria-hidden="true">HUMAN + AI = MORE.</span><span>© {new Date().getFullYear()}</span></footer>
-  </div>;
+  </div>{transitionOverlay}</>;
 }

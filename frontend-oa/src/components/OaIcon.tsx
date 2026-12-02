@@ -77,6 +77,7 @@ import {
   WalletOutlined,
 } from '@ant-design/icons';
 import { IconFont, type IconFontName } from '@/components/IconFont';
+import BrandMark from '@/components/BrandMark';
 
 const iconFontMap = {
   brand: 'main_icon',
@@ -393,6 +394,7 @@ export function OaIcon({
   style,
   title,
 }: OaIconProps) {
+  if (name === 'brand') return <BrandMark size={size} className={className} style={style} title={title} />;
   const iconFontName = iconFontMap[name as keyof typeof iconFontMap];
   if (iconFontName) {
     return (

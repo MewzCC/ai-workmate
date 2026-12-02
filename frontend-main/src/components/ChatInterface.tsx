@@ -1,6 +1,7 @@
 import { useState, useRef, useEffect } from 'react';
 import { ArrowUp, Code2, Sparkles, Database, Terminal } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import BrandMark from '@/components/BrandMark';
 import { useChatStore } from '@/store/chatStore';
 import MessageBubble from './MessageBubble';
 
@@ -68,7 +69,7 @@ export default function ChatInterface() {
         {messages.length === 0 && !isLoading && (
           <div className="wm-chat-empty">
             <div className="wm-chat-orb">
-              <Sparkles className="h-8 w-8" />
+              <BrandMark size={46} />
             </div>
             <h2 className="wm-chat-hello">{t('chat.emptyTitle')}</h2>
             <p>{t('chat.emptyDesc')}</p>

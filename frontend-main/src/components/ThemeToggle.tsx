@@ -32,6 +32,8 @@ export default function ThemeToggle({ theme, onChange }: Props) {
       aria-checked={isNight}
       aria-label={isNight ? t('theme.toDay') : t('theme.toNight')}
       onClick={handleToggle}
+      onPointerEnter={() => { if (!isNight) void import('@/components/inspira/InspiraLightSpeed').catch(() => {}); }}
+      onFocus={() => { if (!isNight) void import('@/components/inspira/InspiraLightSpeed').catch(() => {}); }}
       className="wm-theme-toggle"
     >
       <span className="wm-theme-toggle-track" aria-hidden="true">

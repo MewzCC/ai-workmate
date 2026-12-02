@@ -1,6 +1,12 @@
 import { marketingZh } from './marketing';
 import { architectureZh } from './architecture';
+import { nightZh } from './night';
+import { showcaseZh } from './showcase';
+import { storiesZh } from './stories';
 export default {
+  stories: storiesZh,
+  showcase: showcaseZh,
+  night: nightZh,
   architecture: architectureZh,
   marketing: marketingZh,
   common: {

@@ -20,7 +20,7 @@
 .auth-review { --ink: #243454; --muted: #7b889c; --blue: #315acb; --easing: cubic-bezier(.76, 0, .24, 1); min-height: 100dvh; background: #e8f2ff; color: var(--ink); position: relative; }
 .review-header { position: absolute; z-index: 10; top: 0; left: 0; right: 0; min-height: 96px; padding: 0 42px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
 .wordmark { display: flex; align-items: center; gap: 11px; }
-.wordmark-monogram { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; font: 700 25px/1 Georgia, serif; letter-spacing: -3px; padding-right: 3px; background: #315acb; color: #fff; border-radius: 10px; }
+.wordmark-monogram { display: inline-flex; width: 34px; height: 34px; align-items: center; justify-content: center; background: #315acb; color: #fff; border-radius: 10px; }
 .wordmark strong { font-size: 18px; font-weight: 650; letter-spacing: -.6px; }
 .wordmark-divider { height: 17px; width: 1px; background: #d9dfe8; margin: 0 3px; }
 .wordmark small { color: #8b95a5; font-size: 11px; }

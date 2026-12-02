@@ -1,4 +1,5 @@
-import { MessageSquare, BookOpen, Bot, BarChart3, Plus, LogOut, Sparkles } from 'lucide-react';
+import { MessageSquare, BookOpen, Bot, BarChart3, Plus, LogOut } from 'lucide-react';
+import BrandMark from '@/components/BrandMark';
 import { useTranslation } from 'react-i18next';
 import { useChatStore } from '@/store/chatStore';
 
@@ -14,7 +15,7 @@ export default function Sidebar({ onLogout }: Props) {
     <aside className="wm-sidebar">
       {/* 品牌 */}
       <div className="wm-sidebar-brand">
-        <span className="wm-mark"><Sparkles className="h-5 w-5" /></span>
+        <span className="wm-mark"><BrandMark size={28} /></span>
         <div>
           <strong>{t('brand.name')}</strong>
           <span>{t('brand.tagline')}</span>

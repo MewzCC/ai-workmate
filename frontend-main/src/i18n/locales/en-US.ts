@@ -1,6 +1,12 @@
 import { marketingEn } from './marketing';
 import { architectureEn } from './architecture';
+import { nightEn } from './night';
+import { showcaseEn } from './showcase';
+import { storiesEn } from './stories';
 export default {
+  stories: storiesEn,
+  showcase: showcaseEn,
+  night: nightEn,
   architecture: architectureEn,
   marketing: marketingEn,
   common: {

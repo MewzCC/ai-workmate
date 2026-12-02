@@ -1,0 +1,68 @@
+.og-route-loading { min-height: 100svh; display: grid; place-items: center; background: #08080e; color: #c9b7e5; font: 14px Inter, sans-serif; }
+.og-site { height: 100svh; min-height: 640px; overflow: hidden; }
+.og-site .og-header { width: calc(100% - 80px); max-width: none; }
+.og-home { display: inline-flex; gap: 8px; align-items: center; color: #b9abc9 !important; font-size: 11px; }
+.og-main { height: 100%; position: relative; isolation: isolate; background: radial-gradient(ellipse at 15% 15%, #9470d316, transparent 45%), radial-gradient(ellipse at 85% 85%, #76acaa0b, transparent 45%); }
+.og-intro { position: absolute; top: 120px; left: 48px; right: 48px; z-index: 3; display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; pointer-events: none; }
+.og-intro .nm-kicker { justify-content: flex-start; margin-bottom: 12px !important; font-size: 10px; }
+.og-intro h1 { font-size: clamp(30px, 3.1vw, 48px); font-weight: 500; letter-spacing: -.045em; line-height: 1.22; white-space: pre-line; }
+.og-intro>div>p:last-child { font-size: 11px; color: #b0a2bf; line-height: 1.9; max-width: 470px; margin-top: 16px; }
+.og-view-controls { display: flex; align-items: center; gap: 20px; pointer-events: auto; }
+.og-view-controls>span { font-size: 10px; color: #a798b9; }
+.og-view-controls>button { display: inline-flex; align-items: center; gap: 8px; border: 1px solid #d5ccff32; border-radius: 9px; padding: 10px 14px; color: #d3c2e9; background: #17121fbb; font-size: 11px; }
+.og-categories { display: flex; justify-content: center; gap: 6px; position: absolute; top: 320px; left: 30px; right: 30px; z-index: 3; pointer-events: none; }
+.og-categories button { pointer-events: auto; border: 1px solid #d5ccff16; border-radius: 20px; background: #121019d9; color: #b6a8c7; padding: 8px 15px; font-size: 10px; backdrop-filter: blur(12px); }
+.og-categories button[aria-pressed=true] { background: #bca2ff21; border-color: #c8a5ff60; color: #eadcff; }
+.og-wall { position: absolute; inset: 365px 0 122px; min-height: 250px; cursor: grab; }
+.og-wall:active { cursor: grabbing; }
+.og-native-grid { width: 100%; height: 100%; touch-action: none; }
+.og-native-grid .infinite-grid-container { background: transparent; }
+.og-native-grid .vignette-overlay, .og-native-grid .blur-overlay { opacity: .4; }
+.og-loading { position: absolute; inset: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 12px; color: #c8b0e6; pointer-events: none; }
+.og-loading>svg { width: 18px; height: 18px; animation: og-loading 1.2s linear infinite; }
+.og-bottom { position: absolute; z-index: 4; bottom: 18px; left: 40px; right: 40px; text-align: center; }
+.og-shortcuts { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.og-shortcuts button { display: inline-flex; gap: 10px; align-items: center; padding: 8px 12px; background: #0d0b13e6; color: #cab9dd; border: 1px solid #d5ccff24; border-radius: 8px; font-size: 10px; }
+.og-shortcuts button:hover { border-color: #bca2ff70; background: #20172e; }
+.og-hint { display: flex; justify-content: center; align-items: center; gap: 7px; font-size: 10px; color: #b4a3c7; margin-top: 13px !important; }
+.og-provenance { color: #9a8cae; font-size: 8px; line-height: 1.8; margin-top: 10px !important; }
+.og-wall.is-list { overflow: auto; cursor: auto; padding: 8px 40px 20px; scrollbar-width: thin; scrollbar-color: #78618e transparent; }
+.og-static-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 1150px; gap: 18px; margin: auto; }
+.og-static-card { border: 1px solid #d5ccff28; border-radius: 14px; overflow: hidden; text-align: left; padding: 0 0 18px; background: #15111e; color: var(--nm-ink); }
+.og-static-card>img { display: block; width: 100%; height: auto; aspect-ratio: 1600/1050; object-fit: contain; }
+.og-static-card>span { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 0; }
+.og-static-card strong { font-size: 15px; font-weight: 500; }
+.og-static-card p { font-size: 11px; color: #b4a5c5; line-height: 1.9; padding: 12px 20px 0; }
+.og-dialog { position: fixed; inset: 0; margin: auto; padding: 0; width: min(1360px, calc(100vw - 70px)); max-width: none; max-height: calc(100svh - 70px); border: 1px solid #c8a6ef50; border-radius: 18px; background: #14101c; color: #ede5f6; overflow: auto; box-shadow: 0 35px 140px #0009; font-family: inherit; }
+.og-dialog[open] { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(280px, .8fr); }
+.og-dialog::backdrop { background: #07050dbb; backdrop-filter: blur(12px); }
+.og-dialog-close { position: absolute; top: 13px; right: 13px; z-index: 3; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; color: #e5d6f7; background: #1a1324; border: 1px solid #cfb2f93d; }
+.og-dialog-image { align-self: center; background: #0c0b13; }
+.og-dialog-image img { display: block; width: 100%; height: auto; }
+.og-dialog-copy { padding: 50px 30px 30px; }
+.og-dialog-copy>span { font-size: 10px; color: #c0a0e9; }
+.og-dialog-copy h2 { font-size: 25px; font-weight: 500; margin-top: 15px; letter-spacing: -.04em; }
+.og-dialog-copy>p { margin-top: 19px; font-size: 12px; line-height: 1.9; color: #b4a4c6; }
+.og-dialog-copy ul { list-style: none; margin: 24px 0; padding: 0; }
+.og-dialog-copy li { position: relative; padding: 10px 0 10px 15px; font-size: 11px; line-height: 1.8; border-bottom: 1px solid #d5ccff14; color: #c9b9da; }
+.og-dialog-copy li::before { content: ''; position: absolute; left: 0; top: 18px; width: 4px; height: 4px; border-radius: 50%; background: #a8d6cc; }
+.og-dialog-copy .og-detail-source { font-size: 9px; color: #a795b8; }
+.og-dialog-copy .nm-button { margin-top: 25px; gap: 13px; font-size: 11px; }
+.og-dialog-copy a.nm-button { color: #211337; }
+.og-dialog-copy>small { display: block; font-size: 9px; line-height: 1.8; color: #a08fae; margin-top: 17px; }
+@keyframes og-loading { to { transform: rotate(360deg); } }
+@media (max-width: 900px) {
+  .og-intro { left: 30px; right: 30px; }.og-intro>div>p:last-child { max-width: 400px; }
+  .og-view-controls { flex-direction: column; align-items: flex-end; gap: 12px; }.og-dialog[open] { grid-template-columns: 1fr; }.og-dialog-copy { padding: 30px; }
+}
+@media (max-width: 720px) {
+  .og-site { min-height: 700px; }.og-site .og-header { width: calc(100% - 28px); }.og-header .og-home { display: none; }.og-header .nm-header-actions .nm-button { display: inline-flex; min-height: 33px; padding: 8px 10px; gap: 5px; font-size: 9px; }.og-header .nm-header-actions .nm-button svg { width: 12px; }.og-header .nm-brand strong { font-size: 12px; }
+  .og-intro { top: 112px; left: 23px; right: 23px; display: block; }.og-intro h1 { font-size: 32px; }.og-intro>div>p:last-child { font-size: 11px; max-width: 95%; line-height: 1.8; margin-top: 13px; }
+  .og-view-controls { position: absolute; top: 2px; right: 0; }.og-view-controls>span { display: none; }.og-view-controls>button { font-size: 9px; padding: 7px 9px; }.og-view-controls>button>svg { width: 13px; }
+  .og-intro .nm-kicker { font-size: 9px; max-width: 65%; }.og-categories { top: 287px; left: 15px; right: 15px; gap: 5px; flex-wrap: wrap; }.og-categories button { font-size: 9px; padding: 7px 10px; }
+  .og-wall { top: 337px; bottom: 155px; min-height: 200px; }.og-bottom { left: 18px; right: 18px; bottom: 14px; }.og-shortcuts { gap: 6px; }.og-shortcuts button { font-size: 9px; padding: 7px 9px; gap: 7px; }.og-hint { font-size: 9px; margin-top: 10px !important; }.og-provenance { font-size: 8px; margin-top: 9px !important; }
+  .og-wall.is-list { padding-inline: 20px; }.og-static-grid { grid-template-columns: 1fr; gap: 13px; }.og-dialog { width: calc(100vw - 24px); max-height: calc(100svh - 35px); border-radius: 14px; }.og-dialog-copy { padding: 25px; }.og-dialog-copy h2 { font-size: 24px; }
+}
+@media (max-width: 360px) { .og-header .nm-brand strong { display: none; }.og-intro h1 { font-size: 29px; }.og-categories { top: 300px; }.og-wall { top: 350px; } }
+@media (max-height: 780px) and (min-width: 721px) { .og-intro { top: 110px; }.og-intro h1 { font-size: 32px; }.og-intro h1 { white-space: normal; }.og-categories { top: 235px; }.og-wall { top: 280px; bottom: 115px; } }
+@media (prefers-reduced-motion: reduce) { .og-loading>svg { animation: none; } }
