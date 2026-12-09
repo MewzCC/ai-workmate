@@ -1,0 +1,24 @@
+svg.wm-button-hover-light {
+  position: absolute;
+  inset: 0;
+  /* CTA icon hover rules must not resize or move the decorative outline. */
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  rotate: none !important;
+  translate: none !important;
+  scale: none !important;
+  z-index: 5;
+  overflow: visible;
+  pointer-events: none;
+  border-radius: inherit;
+}
+.wm-button-hover-light path {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 20 140;
+}
+.wm-button-light-ray { stroke-width: 1.4px; }
+.wm-button-light-glow { stroke-width: 4px; filter: blur(2px); }
+@media (prefers-reduced-motion: reduce) { .wm-button-hover-light { display: none; } }

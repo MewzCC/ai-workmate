@@ -407,7 +407,20 @@
   .nm-capability-copy { padding: 20px 24px 26px; }
   .nm-context-art, .nm-plan-art { width: 65%; transform: rotate(-4deg); }
 }
+@media (prefers-reduced-motion: no-preference) {
+  .nm-site [data-nm-scroll] {
+    transition: opacity 680ms cubic-bezier(.22, 1, .36, 1), translate 680ms cubic-bezier(.22, 1, .36, 1);
+    transition-delay: var(--nm-reveal-delay, 0ms);
+  }
+  .nm-site [data-nm-scroll="pending"] { opacity: 0; translate: 0 28px; }
+  .nm-site [data-nm-scroll="shown"] { opacity: 1; translate: 0 0; }
+  .nm-site [data-nm-scroll="instant"] { opacity: 1; translate: none; transition: none; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .nm-site [data-nm-scroll="pending"] { translate: 0 18px; }
+}
 @media (prefers-reduced-motion: reduce) {
+  .nm-site [data-nm-scroll] { opacity: 1; translate: none; }
   .nm-site *, .nm-site *::before, .nm-site *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
   .nm-beam { stroke-dashoffset: 40; opacity: .5; }
   .nm-native-spotlight>div:last-child { display: none; }

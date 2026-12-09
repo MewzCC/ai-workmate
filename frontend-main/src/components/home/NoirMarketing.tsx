@@ -11,6 +11,7 @@ import { InspiraTextHighlight, InspiraTypewriterText } from '@/components/inspir
 import NightConnectionStage from './NightConnectionStage';
 import GlobalCollaboration from './GlobalCollaboration';
 import OaStories from './OaStories';
+import useNightScrollReveal from './useNightScrollReveal';
 import './noir-marketing.css';
 
 interface WorkflowCopy { title: string; subtitle: string; description: string; prompt: string; steps: string[] }
@@ -21,6 +22,7 @@ export default function NoirMarketing({ onSwitch }: { onSwitch: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   const [active, setActive] = useState(0);
+  useNightScrollReveal(root, paused);
   const nav = t('night.nav', { returnObjects: true }) as string[];
   const workflows = t('architecture.workflows', { returnObjects: true }) as WorkflowCopy[];
   const principles = t('architecture.trust', { returnObjects: true }) as Principle[];

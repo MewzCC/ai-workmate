@@ -3,6 +3,15 @@
 .auth-production .auth-password-field > .ant-input { padding-right: 44px; }
 .auth-production .auth-password-visibility { position: absolute; right: 5px; top: 50%; transform: translateY(-50%); border: 0; background: transparent; box-shadow: none; }
 .auth-production .auth-login-tabs { min-width: 230px; margin-bottom: 26px; }
+.auth-production .auth-login-tabs .ant-btn,
+.auth-production .auth-login-tabs .ant-btn:not(:disabled):not(.ant-btn-disabled):hover,
+.auth-production .auth-login-tabs .ant-btn:not(:disabled):not(.ant-btn-disabled):active {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transition: color 160ms ease;
+}
 .auth-production .auth-login-tabs .ant-btn:not(:disabled):hover { background: transparent !important; }
 .auth-production .auth-login-tabs .ant-btn[aria-selected='true'] { color: #315acb; }
 .auth-production .auth-login-indicator { background: #315acb; box-shadow: none; }
