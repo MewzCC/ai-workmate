@@ -3,7 +3,7 @@ import { App } from 'antd';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import AIOperationDrawer from './AIOperationDrawer';
 
-const api = vi.hoisted(() => ({ planAiTask: vi.fn(), executeAiTask: vi.fn(), subscribeAiTaskEvents: vi.fn((
+const api = vi.hoisted(() => ({ streamAiTaskPlan: vi.fn(), executeAiTask: vi.fn(), subscribeAiTaskEvents: vi.fn((
   _taskId: string, _subscription: { onEvent: (event: { id: string; type: string; data: { status: string } }) => void },
 ) => vi.fn()),
   getPageCapabilities: vi.fn(), detail: vi.fn(), apply: vi.fn() }));
@@ -16,7 +16,7 @@ const plan = { taskId: 'synthetic-ui-task', status: 'PLAN_READY', planVersion: 1
   steps: [{ sequence: 1, toolCode: 'page.ui.prepare', title: 'Prepare', arguments: { pageId: 'todo', code: 'ui.openCreateForm' } }] };
 beforeEach(() => {
   vi.clearAllMocks();
-  api.planAiTask.mockResolvedValue(plan);
+  api.streamAiTaskPlan.mockResolvedValue(plan);
   api.executeAiTask.mockResolvedValue({ taskId: plan.taskId, status: 'QUEUED', statusUrl: '/status', eventsUrl: '/events' });
   api.getPageCapabilities.mockResolvedValue({ pageId: 'todo', componentKey: 'TODO_LIST', version: 1,
     uiCommands: ['ui.openCreateForm'], dataScopePolicy: 'SELF', effectiveDataScopes: ['SELF'],
