@@ -162,7 +162,7 @@ export async function streamAiTaskPlan(
   const decoder = new TextDecoder();
   let buffer = '';
   try {
-    while (true) {
+    for (;;) {
       const { done, value } = await readAuthenticatedChunk(response, reader);
       buffer += decoder.decode(value, { stream: !done });
       buffer = buffer.replaceAll('\r\n', '\n');
